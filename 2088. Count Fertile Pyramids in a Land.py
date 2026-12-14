@@ -2,17 +2,20 @@ class Solution(object):
     def countPyramids(self, grid):
         def count(mat):
             m, n = len(mat), len(mat[0])
-            dp = list(mat[-1])
-            total = 0
+            memo = {}
             
-            for r in range(m - 2, -1, -1):
-                new_dp = list(mat[r])
+            def dfs(r, c):
+                if r == m or c < 0 or c == n or mat[r][c] == 0:
+                    return 0
+                if (r, c) not in memo:
+                    memo[(r, c)] = 1 + min(dfs(r + 1, c - 1), dfs(r + 1, c), dfs(r + 1, c + 1))
+                return memo[(r, c)]
+                
+            total = 0
+            for r in range(m - 1):
                 for c in range(1, n - 1):
                     if mat[r][c] == 1:
-                        new_dp[c] = 1 + min(dp[c - 1], dp[c], dp[c + 1])
-                        total += new_dp[c] - 1
-                dp = new_dp
-                
+                        total += dfs(r, c) - 1
             return total
-
+            
         return count(grid) + count(grid[::-1])
