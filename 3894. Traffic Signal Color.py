@@ -6,9 +6,9 @@ class Solution(object):
         """
         if timer == 0:
             return "Green"
-        elif timer == 30:
+        if timer == 30:
             return "Orange"
-        elif timer > 30 and timer <= 90:
+        if timer > 30 and timer <= 90:
             return "Red"
         else:
             return "Invalid"
